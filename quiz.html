@@ -1,164 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Neon Quiz | PartyHub</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-    body {
-      background-color: #0b0e17;
-      background-image: linear-gradient(335deg, #131826 23px, transparent 23px), linear-gradient(155deg, #131826 23px, transparent 23px), linear-gradient(335deg, #131826 23px, transparent 23px), linear-gradient(155deg, #131826 23px, transparent 23px);
-      background-size: 58px 58px; background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
-      color: #fff; min-height: 100vh; padding: 16px; display: flex; flex-direction: column;
-    }
-    .hidden { display: none !important; }
-    .top { max-width: 460px; width: 100%; margin: 0 auto 16px; display: flex; justify-content: space-between; }
-    .pill { text-decoration: none; font-size: 12px; font-weight: 800; padding: 6px 14px; border-radius: 99px; color: #38bdf8; background: #0b0e17; border: 2px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,.4); }
-    .pink { color: #f472b6; border-color: #e879f9; box-shadow: 0 0 10px rgba(232,121,249,.4); }
-    .wrap { max-width: 460px; width: 100%; margin: auto; }
-    .box {
-      position: relative; background: rgba(11,14,23,.95); border-radius: 24px; padding: 18px; margin-bottom: 18px;
-      border: 2.5px solid #38bdf8; box-shadow: 0 0 15px rgba(56,189,248,.5), inset 0 0 12px rgba(232,121,249,.35);
-    }
-    .box::before { content: ""; position: absolute; inset: 4px; border-radius: 18px; border: 1.5px solid #e879f9; pointer-events: none; }
-    .title { text-align: center; font-size: 21px; font-weight: 900; text-shadow: 0 0 10px #e879f9; }
-    .star { color: #facc15; text-shadow: 0 0 8px #facc15; }
-    label { display: block; font-size: 11px; font-weight: 800; color: #38bdf8; margin: 10px 0 4px; text-transform: uppercase; }
-    input[type="text"], select { width: 100%; padding: 10px 12px; border-radius: 12px; background: #070910; border: 1.5px solid #e879f9; color: #fff; font-size: 13px; outline: none; }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .opt-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-    .tag { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; border: 2px solid #38bdf8; flex-shrink: 0; }
-    .btn { width: 100%; padding: 14px; border-radius: 99px; font-size: 14px; font-weight: 900; color: #fff; cursor: pointer; margin-top: 10px; }
-    .btn-neon { background: linear-gradient(90deg, #d946ef, #6366f1); border: 2px solid #38bdf8; box-shadow: 0 0 15px rgba(217,70,239,.6); }
-    .btn-dash { background: #0b0e17; border: 2px dashed #38bdf8; color: #38bdf8; }
-    .btn-green { background: #059669; border: 2px solid #34d399; }
-    .bar-bg { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
-    .bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #facc15, #e879f9, #38bdf8); }
-    .grid-opt { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 400px) { .grid-opt { grid-template-columns: 1fr 1fr; } }
-    .opt-btn {
-      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 99px;
-      background: #0b0e17; border: 2px solid #38bdf8; box-shadow: 0 0 10px rgba(56,189,248,.4);
-      color: #fff; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer;
-    }
-    .badge-abc { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; border: 2px solid #e879f9; }
-    .ok { border-color: #22c55e !important; background: #14532d !important; box-shadow: 0 0 16px #22c55e !important; }
-    .no { border-color: #f43f5e !important; background: #881337 !important; box-shadow: 0 0 16px #f43f5e !important; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Neon Quiz | PartyHub</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0b0e17;background-image:linear-gradient(335deg,#131826 23px,transparent 23px),linear-gradient(155deg,#131826 23px,transparent 23px);background-size:58px 58px;color:#fff;min-height:100vh;padding:16px;display:flex;flex-direction:column}
+.hidden{display:none!important}
+.top{max-width:460px;width:100%;margin:0 auto 16px;display:flex;justify-content:space-between}
+.pill{text-decoration:none;font-size:12px;font-weight:800;padding:6px 14px;border-radius:99px;color:#38bdf8;background:#0b0e17;border:2px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,.4)}
+.pink{color:#f472b6;border-color:#e879f9;box-shadow:0 0 10px rgba(232,121,249,.4)}
+.wrap{max-width:460px;width:100%;margin:auto}
+.box{position:relative;background:rgba(11,14,23,.95);border-radius:24px;padding:18px;margin-bottom:16px;border:2.5px solid #38bdf8;box-shadow:0 0 15px rgba(56,189,248,.5),inset 0 0 12px rgba(232,121,249,.35)}
+.box::before{content:"";position:absolute;inset:4px;border-radius:18px;border:1.5px solid #e879f9;pointer-events:none}
+.title{text-align:center;font-size:20px;font-weight:900;text-shadow:0 0 10px #e879f9}
+.star{color:#facc15;text-shadow:0 0 8px #facc15}
+label{display:block;font-size:11px;font-weight:800;color:#38bdf8;margin:10px 0 4px;text-transform:uppercase}
+input[type="text"],select{width:100%;padding:10px 12px;border-radius:12px;background:#070910;border:1.5px solid #e879f9;color:#fff;font-size:13px;outline:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.tag{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;border:2px solid #38bdf8;flex-shrink:0}
+.btn{width:100%;padding:14px;border-radius:99px;font-size:14px;font-weight:900;color:#fff;cursor:pointer;margin-top:10px}
+.btn-neon{background:linear-gradient(90deg,#d946ef,#6366f1);border:2px solid #38bdf8;box-shadow:0 0 15px rgba(217,70,239,.6)}
+.btn-dash{background:#0b0e17;border:2px dashed #38bdf8;color:#38bdf8}
+.btn-green{background:#059669;border:2px solid #34d399}
+.bar-bg{width:100%;height:7px;background:#1e293b;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar-fill{height:100%;width:100%;background:linear-gradient(90deg,#facc15,#e879f9,#38bdf8)}
+.grid-opt{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:400px){.grid-opt{grid-template-columns:1fr 1fr}}
+.opt-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;border-radius:99px;background:#0b0e17;border:2px solid #38bdf8;box-shadow:0 0 10px rgba(56,189,248,.4);color:#fff;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+.badge-abc{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #e879f9}
+.ok{border-color:#22c55e!important;background:#14532d!important;box-shadow:0 0 16px #22c55e!important}
+.no{border-color:#f43f5e!important;background:#881337!important;box-shadow:0 0 16px #f43f5e!important}
+</style>
 </head>
 <body>
-  <div class="top">
-    <a href="index.html" class="pill">← LOBBY</a>
-    <span id="mode" class="pill pink">NEON STUDIO</span>
-  </div>
-
-  <div class="wrap">
-    <div id="view-create">
-      <div class="box">
-        <div class="title"><span class="star">★</span> NEON QUIZ MAKER <span class="star">★</span></div>
-        <label>Quiz Title</label>
-        <input id="in-title" type="text" placeholder="e.g. Squad Challenge">
-        <div class="row2">
-          <div>
-            <label>Timer</label>
-            <select id="in-time">
-              <option value="10">10 Seconds</option>
-              <option value="5">5 Seconds</option>
-              <option value="15">15 Seconds</option>
-            </select>
-          </div>
-          <div>
-            <label>Fail Roast</label>
-            <input id="in-roast" type="text" placeholder="e.g. Fake friend!">
-          </div>
-        </div>
-      </div>
-
-      <div id="q-list"></div>
-
-      <button type="button" id="add-btn" class="btn btn-dash">+ ADD QUESTION</button>
-      <button type="button" id="make-btn" class="btn btn-neon">🚀 CREATE SHARE LINK</button>
-
-      <div id="share-box" class="box hidden" style="margin-top:16px; text-align:center;">
-        <div class="title" style="font-size:17px;"><span class="star">★</span> LINK READY <span class="star">★</span></div>
-        <input id="out-url" type="text" readonly style="margin-top:10px; font-size:11px; color:#38bdf8;">
-        <div class="row2" style="margin-top:8px;">
-          <button type="button" id="copy-btn" class="btn btn-green">📋 COPY LINK</button>
-          <button type="button" id="test-btn" class="btn btn-dash">▶ TEST PLAY</button>
-        </div>
+<div class="top"><a href="index.html" class="pill">← LOBBY</a><span id="mode" class="pill pink">NEON STUDIO</span></div>
+<div class="wrap">
+  <div id="v-create">
+    <div class="box">
+      <div class="title"><span class="star">★</span> NEON QUIZ MAKER <span class="star">★</span></div>
+      <label>Quiz Title</label><input id="in-title" type="text" placeholder="e.g. Squad Challenge">
+      <div class="row2">
+        <div><label>Timer</label><select id="in-time"><option value="10">10 Seconds</option><option value="5">5 Seconds</option><option value="15">15 Seconds</option></select></div>
+        <div><label>Fail Roast</label><input id="in-roast" type="text" placeholder="e.g. Fake friend!"></div>
       </div>
     </div>
-
-    <div id="view-start" class="box hidden" style="text-align:center;">
-      <div class="title"><span class="star">★</span> <span id="show-title">QUIZ?</span> <span class="star">★</span></div>
-      <p style="font-size:13px; color:#cbd5e1; margin-top:8px;"><b id="show-count">0</b> Questions • <b id="show-time">10s</b> Timer</p>
-      <input id="in-name" type="text" placeholder="Enter your name..." style="margin-top:14px; text-align:center;">
-      <button type="button" id="play-btn" class="btn btn-neon">START QUIZ</button>
-    </div>
-
-    <div id="view-play" class="hidden">
-      <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#38bdf8; margin-bottom:6px;">
-        <span id="prog">Q 1/1</span>
-        <span id="t-left" style="color:#facc15;">10s</span>
+    <div id="q-list"></div>
+    <button type="button" id="add-btn" class="btn btn-dash">+ ADD QUESTION</button>
+    <button type="button" id="make-btn" class="btn btn-neon">🚀 CREATE SHARE LINK</button>
+    <div id="share-box" class="box hidden" style="margin-top:16px;text-align:center">
+      <div class="title" style="font-size:17px"><span class="star">★</span> LINK READY <span class="star">★</span></div>
+      <input id="out-url" type="text" readonly style="margin-top:10px;font-size:11px;color:#38bdf8">
+      <div class="row2" style="margin-top:8px">
+        <button type="button" id="copy-btn" class="btn btn-green">📋 COPY LINK</button>
+        <button type="button" id="test-btn" class="btn btn-dash">▶ TEST PLAY</button>
       </div>
-      <div class="bar-bg"><div id="t-bar" class="bar-fill"></div></div>
-      <div class="box" style="text-align:center; font-size:18px; font-weight:800;" id="q-text">Question?</div>
-      <div id="opt-box" class="grid-opt"></div>
-    </div>
-
-    <div id="view-end" class="box hidden" style="text-align:center;">
-      <div class="title"><span class="star">★</span> RESULT <span class="star">★</span></div>
-      <p id="end-name" style="color:#38bdf8; font-weight:800; margin-top:6px;">Player</p>
-      <div id="end-score" style="font-size:42px; font-weight:900; margin:8px 0; text-shadow:0 0 15px #e879f9;">0 / 0</div>
-      <p id="end-roast" style="font-size:13px; color:#e2e8f0; margin-bottom:12px; font-style:italic;"></p>
-      <button type="button" id="wa-btn" class="btn btn-green">📋 SHARE ON WHATSAPP</button>
-      <button type="button" onclick="location.reload()" class="btn btn-dash">🔄 PLAY AGAIN</button>
     </div>
   </div>
+  <div id="v-start" class="box hidden" style="text-align:center">
+    <div class="title"><span class="star">★</span> <span id="s-title">QUIZ?</span> <span class="star">★</span></div>
+    <p style="font-size:13px;color:#cbd5e1;margin-top:8px"><b id="s-cnt">0</b> Questions • <b id="s-tm">10s</b> Timer</p>
+    <input id="in-name" type="text" placeholder="Enter your name..." style="margin-top:14px;text-align:center">
+    <button type="button" id="play-btn" class="btn btn-neon">START QUIZ</button>
+  </div>
+  <div id="v-play" class="hidden">
+    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#38bdf8;margin-bottom:6px"><span id="prog">Q 1/1</span><span id="t-left" style="color:#facc15">10s</span></div>
+    <div class="bar-bg"><div id="t-bar" class="bar-fill"></div></div>
+    <div class="box" style="text-align:center;font-size:18px;font-weight:800" id="q-text">Question?</div>
+    <div id="opt-box" class="grid-opt"></div>
+  </div>
+  <div id="v-end" class="box hidden" style="text-align:center">
+    <div class="title"><span class="star">★</span> RESULT <span class="star">★</span></div>
+    <p id="e-name" style="color:#38bdf8;font-weight:800;margin-top:6px">Player</p>
+    <div id="e-score" style="font-size:42px;font-weight:900;margin:8px 0;text-shadow:0 0 15px #e879f9">0 / 0</div>
+    <p id="e-roast" style="font-size:13px;color:#e2e8f0;margin-bottom:12px;font-style:italic"></p>
+    <button type="button" id="wa-btn" class="btn btn-green">📋 SHARE ON WHATSAPP</button>
+    <button type="button" onclick="location.reload()" class="btn btn-dash">🔄 PLAY AGAIN</button>
+  </div>
+</div>
+<script>
+var qCount=0,quiz=null,idx=0,score=0,sec=10,maxSec=10,timer=null,pName="Player",abc=["A","B","C","D"];
+function addCard(){
+  qCount++;var id=qCount,c=document.createElement("div");c.className="box q-item";
+  c.innerHTML='<div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:#facc15;font-weight:900;font-size:12px">★ QUESTION #'+id+'</span>'+(id>1?'<button type="button" onclick="this.parentNode.parentNode.remove()" style="background:#881337;color:#fff;border:none;padding:2px 8px;border-radius:8px;font-size:10px">DEL</button>':'')+'</div><input type="text" class="qi" placeholder="Type your question...">';
+  for(var i=0;i<4;i++){
+    var r=document.createElement("div");r.className="opt-row";
+    r.innerHTML='<input type="radio" name="rad'+id+'" '+(i===0?'checked':'')+' style="width:18px;height:18px;accent-color:#22c55e"><span class="tag">'+abc[i]+'</span><input type="text" class="oi" placeholder="Option '+abc[i]+(i>1?' (optional)':'')+'">';
+    c.appendChild(r);
+  }
+  document.getElementById("q-list").appendChild(c);
+}
+document.getElementById("add-btn").onclick=addCard;
+document.getElementById("make-btn").onclick=function(){
+  var title=document.getElementById("in-title").value.trim()||"QUIZ?",tm=parseInt(document.getElementById("in-time").value)||10,rst=document.getElementById("in-roast").value.trim(),cards=document.querySelectorAll(".q-item"),qs=[];
+  for(var c=0;c<cards.length;c++){
+    var card=cards[c],qt=card.querySelector(".qi").value.trim(),ois=card.querySelectorAll(".oi"),rads=card.querySelectorAll("input[type='radio']"),sel=0;
+    for(var r=0;r<rads.length;r++)if(rads[r].checked)sel=r;
+    var opts=[],ans=0;
+    for(var i=0;i<ois.length;i++){var v=ois[i].value.trim();if(v!==""){if(i===sel)ans=opts.length;opts.push(v);}}
+    if(qt!==""&&opts.length>=2)qs.push({q:qt,o:opts,a:ans});
+  }
+  if(!qs.length){alert("Write at least 1 question and 2 options (A & B)!");return;}
+  var enc=btoa(unescape(encodeURIComponent(JSON.stringify({t:title,tm:tm,rst:rst,qs:qs}))));
+  document.getElementById("out-url").value=window.location.href.split("?")[0]+"?q="+enc;
+  document.getElementById("share-box").classList.remove("hidden");
+};
+document.getElementById("copy-btn").onclick=function(){var u=document.getElementById("out-url");u.select();navigator.clipboard.writeText(u.value);this.innerText="✅ COPIED!";};
+document.getElementById("test-btn").onclick=function(){window.location.href=document.getElementById("out-url").value;};
 
-  <script>
-    var qCount = 0, quiz = null, idx = 0, score = 0, sec = 10, maxSec = 10, timer = null, pName = "Player";
-    var abc = new Array("A", "B", "C", "D");
-
-    function addCard() {
-      qCount++;
-      var id = qCount;
-      var card = document.createElement("div");
-      card.className = "box q-item";
-      card.innerHTML = '<div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="color:#facc15;font-weight:900;font-size:12px;">★ QUESTION #' + id + '</span>' +
-        (id > 1 ? '<button type="button" onclick="this.parentNode.parentNode.remove()" style="background:#881337;color:#fff;border:none;padding:2px 8px;border-radius:8px;font-size:10px;">DEL</button>' : '') +
-        '</div><input type="text" class="qi" placeholder="Type your question...">';
-      for (var i = 0; i < 4; i++) {
-        var r = document.createElement("div");
-        r.className = "opt-row";
-        r.innerHTML = '<input type="radio" name="rad' + id + '" ' + (i === 0 ? 'checked' : '') + ' style="width:18px;height:18px;accent-color:#22c55e;">' +
-          '<span class="tag">' + abc.at(i) + '</span>' +
-          '<input type="text" class="oi" placeholder="Option ' + abc.at(i) + (i > 1 ? ' (optional)' : '') + '">';
-        card.appendChild(r);
-      }
-      document.getElementById("q-list").appendChild(card);
-    }
-
-    document.getElementById("add-btn").onclick = addCard;
-
-    document.getElementById("make-btn").onclick = function() {
-      var title = document.getElementById("in-title").value.trim() || "QUIZ?";
-      var tm = parseInt(document.getElementById("in-time").value) || 10;
-      var rst = document.getElementById("in-roast").value.trim();
-      var cards = document.querySelectorAll(".q-item");
-      var qs = new Array();
-
-      for (var c = 0; c < cards.length; c++) {
-        var card = cards.item(c);
-        var qt = card.querySelector(".qi").value.trim();
-        var ois = card.querySelectorAll(".oi");
-        var rads = card.querySelectorAll("input[type='radio']");
-        var sel = 0;
-        for (var r = 0; r < rads.length; r++) { if (rads.item(r).checked) sel = r; }
-        var opts = new Array(), ans = 0;
-        for (var i = 0; i < ois.length; i++) {
-          var v = ois.item(i).value.trim();
-          if (v !== "") { if (i === sel) ans = opts.length; opts.push(v); }
-        }
-        
