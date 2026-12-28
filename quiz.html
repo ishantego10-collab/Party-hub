@@ -18,10 +18,7 @@
       color: #fff; min-height: 100vh; padding: 16px; display: flex; flex-direction: column;
     }
     .hidden { display: none !important; }
-    .top-bar {
-      max-width: 480px; width: 100%; margin: 0 auto 18px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .top-bar { max-width: 480px; width: 100%; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; }
     .neon-pill-sm {
       text-decoration: none; font-size: 12px; font-weight: 800; padding: 7px 14px;
       border-radius: 99px; color: #38bdf8; background: rgba(11, 14, 23, 0.9);
@@ -29,10 +26,9 @@
     }
     .badge-pink { color: #f472b6; border-color: #e879f9; box-shadow: 0 0 10px rgba(232, 121, 249, 0.4); }
     .wrap { max-width: 480px; width: 100%; margin: auto; }
-
     .speech-bubble {
       position: relative; background: rgba(11, 14, 23, 0.94); border-radius: 26px;
-      padding: 20px 18px; margin-bottom: 22px; border: 2.5px solid #38bdf8;
+      padding: 20px 18px; margin-bottom: 20px; border: 2.5px solid #38bdf8;
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.5), inset 0 0 14px rgba(232, 121, 249, 0.35);
     }
     .speech-bubble::before {
@@ -46,95 +42,66 @@
       transform: rotate(45deg);
     }
     .neon-title {
-      text-align: center; font-size: 23px; font-weight: 900; letter-spacing: 1px; color: #fff;
+      text-align: center; font-size: 22px; font-weight: 900; letter-spacing: 1px; color: #fff;
       text-shadow: 0 0 8px #e879f9, 0 0 18px #d946ef;
       display: flex; align-items: center; justify-content: center; gap: 10px;
     }
-    .star-glow { color: #facc15; text-shadow: 0 0 10px #facc15; font-size: 20px; }
-
-    label.lbl {
-      display: block; font-size: 11px; font-weight: 800; color: #38bdf8;
-      margin: 12px 0 5px; text-transform: uppercase; letter-spacing: 0.8px;
-    }
-    input[type="text"], select {
-      width: 100%; padding: 11px 14px; border-radius: 14px;
-      background: #070910; border: 1.5px solid #e879f9;
-      color: #fff; font-size: 13px; outline: none;
-      box-shadow: 0 0 8px rgba(232, 121, 249, 0.25);
+    .star-glow { color: #facc15; text-shadow: 0 0 10px #facc15; font-size: 18px; }
+    label.lbl { display: block; font-size: 11px; font-weight: 800; color: #38bdf8; margin: 12px 0 5px; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 11px 14px; border-radius: 14px; background: #070910;
+      border: 1.5px solid #e879f9; color: #fff; font-size: 13px; outline: none;
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-
     .opt-edit-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-    .opt-edit-row input[type="radio"] { width: 18px; height: 18px; accent-color: #22c55e; flex-shrink: 0; }
+    .opt-edit-row input { width: auto; }
+    .opt-edit-row .opt-input { width: 100%; }
     .letter-tag {
       width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
       font-weight: 900; font-size: 13px; border: 2px solid #38bdf8; color: #fff; flex-shrink: 0;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
     }
-
     .btn {
       width: 100%; padding: 14px; border-radius: 99px; font-size: 14px; font-weight: 900;
       color: #fff; cursor: pointer; margin-top: 10px; letter-spacing: 0.5px;
     }
     .btn:active { transform: scale(0.97); }
-    .btn-neon {
-      background: linear-gradient(90deg, #d946ef, #6366f1); border: 2px solid #38bdf8;
-      box-shadow: 0 0 16px rgba(217, 70, 239, 0.6);
-    }
-    .btn-outline {
-      background: rgba(11, 14, 23, 0.9); border: 2px dashed #38bdf8; color: #38bdf8;
-    }
-    .btn-green { background: #059669; border: 2px solid #34d399; box-shadow: 0 0 14px rgba(52, 211, 153, 0.4); }
-
+    .btn-neon { background: linear-gradient(90deg, #d946ef, #6366f1); border: 2px solid #38bdf8; box-shadow: 0 0 16px rgba(217, 70, 239, 0.6); }
+    .btn-outline { background: rgba(11, 14, 23, 0.9); border: 2px dashed #38bdf8; color: #38bdf8; }
+    .btn-green { background: #059669; border: 2px solid #34d399; }
     .timer-bar-bg { width: 100%; height: 7px; background: #1e293b; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
     .timer-bar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #facc15, #e879f9, #38bdf8); }
-    .q-play-text {
-      text-align: center; font-size: 19px; font-weight: 800; line-height: 1.4;
-      text-shadow: 0 0 10px rgba(255,255,255,0.3); padding: 6px 4px;
-    }
+    .q-play-text { text-align: center; font-size: 19px; font-weight: 800; line-height: 1.4; padding: 6px 4px; }
     .abcd-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 10px; }
     @media (min-width: 420px) { .abcd-grid { grid-template-columns: 1fr 1fr; } }
-
     .neon-opt-btn {
-      position: relative; display: flex; align-items: center; gap: 10px;
-      width: 100%; padding: 10px 14px; border-radius: 99px;
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; border-radius: 99px;
       background: rgba(11, 14, 23, 0.95); border: 2px solid #38bdf8;
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.45), inset 0 0 8px rgba(232, 121, 249, 0.35);
       color: #fff; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer;
     }
-    .neon-opt-btn:active { transform: scale(0.96); }
     .opt-badge {
       width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 14px; color: #fff;
-      border: 2px solid #e879f9; box-shadow: 0 0 8px #e879f9;
+      font-weight: 900; font-size: 14px; border: 2px solid #e879f9; box-shadow: 0 0 8px #e879f9;
     }
     .opt-correct { border-color: #22c55e !important; box-shadow: 0 0 18px #22c55e !important; background: rgba(20, 83, 45, 0.9) !important; }
     .opt-wrong { border-color: #f43f5e !important; box-shadow: 0 0 18px #f43f5e !important; background: rgba(136, 19, 55, 0.9) !important; }
-
-    .score-num {
-      font-size: 46px; font-weight: 900; text-align: center; margin: 10px 0;
-      color: #fff; text-shadow: 0 0 12px #38bdf8, 0 0 24px #e879f9;
-    }
+    .score-num { font-size: 46px; font-weight: 900; text-align: center; margin: 10px 0; text-shadow: 0 0 12px #38bdf8, 0 0 24px #e879f9; }
   </style>
 </head>
 <body>
-
   <div class="top-bar">
     <a href="index.html" class="neon-pill-sm">← LOBBY</a>
     <span id="mode-badge" class="neon-pill-sm badge-pink">NEON STUDIO</span>
   </div>
 
   <div class="wrap">
-    <!-- CREATOR MODE -->
     <div id="creator-screen">
       <div class="speech-bubble">
         <div class="neon-title"><span class="star-glow">★</span> NEON QUIZ MAKER <span class="star-glow">★</span></div>
         <p style="text-align:center; font-size:12px; color:#94a3b8; margin-top:4px;">Write your questions & options (A, B, C, D) and share the link!</p>
-
         <label class="lbl">Quiz Title</label>
         <input id="quiz-title-input" type="text" placeholder="e.g. Squad Challenge" maxlength="45">
-
         <div class="row-2">
           <div>
             <label class="lbl">Timer Per Question</label>
@@ -153,39 +120,34 @@
 
       <div id="questions-builder-list"></div>
 
-      <button type="button" onclick="addQuestionCard()" class="btn btn-outline">+ ADD QUESTION</button>
-      <button type="button" onclick="generateQuizLink()" class="btn btn-neon">🚀 CREATE SHARE LINK</button>
+      <button type="button" id="btn-add-q" class="btn btn-outline">+ ADD QUESTION</button>
+      <button type="button" id="btn-gen-link" class="btn btn-neon">🚀 CREATE SHARE LINK</button>
 
       <div id="share-link-box" class="speech-bubble hidden" style="margin-top:18px; text-align:center;">
         <div class="neon-title" style="font-size:18px;"><span class="star-glow">★</span> LINK READY <span class="star-glow">★</span></div>
         <p style="font-size:12px; color:#cbd5e1; margin:6px 0 10px;">Send this to your friends on WhatsApp:</p>
         <input id="generated-url" type="text" readonly style="font-size:11px; color:#38bdf8; text-align:center;">
         <div class="row-2" style="margin-top:8px;">
-          <button type="button" onclick="copyGeneratedLink()" id="copy-link-btn" class="btn btn-green">📋 COPY LINK</button>
-          <button type="button" onclick="testOwnQuiz()" class="btn btn-outline">▶ TEST PLAY</button>
+          <button type="button" id="copy-link-btn" class="btn btn-green">📋 COPY LINK</button>
+          <button type="button" id="test-play-btn" class="btn btn-outline">▶ TEST PLAY</button>
         </div>
       </div>
     </div>
 
-    <!-- PLAYER START -->
     <div id="player-start-screen" class="speech-bubble bubble-tail hidden" style="text-align:center;">
       <div class="neon-title"><span class="star-glow">★</span> <span id="display-quiz-title">QUIZ?</span> <span class="star-glow">★</span></div>
-      <p style="font-size:13px; color:#cbd5e1; margin-top:10px;">
-        <b id="total-q-count" style="color:#38bdf8;">0</b> Questions • <b id="display-time" style="color:#f472b6;">10s</b> Timer
-      </p>
+      <p style="font-size:13px; color:#cbd5e1; margin-top:10px;"><b id="total-q-count" style="color:#38bdf8;">0</b> Questions • <b id="display-time" style="color:#f472b6;">10s</b> Timer</p>
       <input id="player-name" type="text" placeholder="Type your name..." maxlength="18" style="margin-top:16px; text-align:center;">
-      <button type="button" onclick="startPlaying()" class="btn btn-neon" style="margin-top:14px;">START QUIZ</button>
+      <button type="button" id="btn-start-play" class="btn btn-neon" style="margin-top:14px;">START QUIZ</button>
       <a href="quiz.html" style="display:inline-block; margin-top:14px; font-size:12px; color:#38bdf8;">+ Create Your Own Quiz</a>
     </div>
 
-    <!-- GAMEPLAY -->
     <div id="quiz-screen" class="hidden">
       <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#38bdf8; margin-bottom:6px;">
         <span id="progress-text">Q 1/5</span>
         <span id="timer-text" style="color:#facc15;">10s</span>
       </div>
       <div class="timer-bar-bg"><div id="timer-bar" class="timer-bar-fill"></div></div>
-
       <div class="speech-bubble bubble-tail">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <span class="star-glow">★</span>
@@ -193,9 +155,13 @@
           <span class="star-glow">★</span>
         </div>
       </div>
-
       <div id="options-box" class="abcd-grid"></div>
     </div>
 
-    <!-- RESULTS -->
-    
+    <div id="result-screen" class="speech-bubble hidden" style="text-align:center;">
+      <div class="neon-title"><span class="star-glow">★</span> RESULT <span class="star-glow">★</span></div>
+      <p id="result-player" style="font-size:15px; font-weight:800; color:#38bdf8; margin-top:8px;">Player</p>
+      <div id="final-score" class="score-num">0 / 0</div>
+      <p id="roast-text" style="font-size:13px; color:#e2e8f0; background:#070910; padding:12px; border-radius:14px; border:1px solid #e879f9; font-style:italic;"></p>
+      <button type="button" id="share-score-btn" class="btn btn-green" style="margin-top:14px;">📋 SHARE SCORE ON WHATSAPP</button>
+      
