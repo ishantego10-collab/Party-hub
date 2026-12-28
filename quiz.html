@@ -3,196 +3,188 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Custom Quiz Maker | PartyHub</title>
-  <script src="https://tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-white min-h-screen font-sans flex flex-col justify-between p-5">
+  <title>Custom Quiz Studio | PartyHub</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root { --accent1: #d946ef; --accent2: #06b6d4; --bg: #090d16; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 75%);
+      color: #fff; min-height: 100vh; padding: 18px; display: flex; flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .top-bar {
+      max-width: 460px; width: 100%; margin: 0 auto 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .back-btn {
+      color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 700;
+      background: rgba(255,255,255,0.07); padding: 8px 14px; border-radius: 12px;
+    }
+    .mode-pill {
+      font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 99px;
+      background: rgba(217,70,239,0.18); color: var(--accent1); border: 1px solid var(--accent1);
+    }
+    .wrap { max-width: 460px; width: 100%; margin: auto; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 26px;
+      padding: 22px; margin-bottom: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.45);
+    }
+    h1 { font-size: 22px; font-weight: 900; }
+    .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+    label.lbl { display: block; font-size: 11px; font-weight: 700; color: #cbd5e1; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    input[type="text"], select {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; font-size: 13px; outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: var(--accent1); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-  <div class="max-w-md w-full mx-auto flex items-center justify-between">
-    <a href="index.html" class="text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1">
-      ← Lobby
-    </a>
-    <span id="mode-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-fuchsia-400">
-      QUIZ CREATOR
-    </span>
+    .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .q-num { font-size: 12px; font-weight: 800; color: var(--accent2); }
+    .del-btn { background: rgba(244,63,94,0.15); color: #fb7185; border: none; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .opt-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .opt-row input[type="radio"] { width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; }
+
+    .btn {
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      font-size: 14px; font-weight: 800; color: #fff; cursor: pointer;
+      transition: transform 0.15s; margin-top: 10px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent1), #7c3aed); box-shadow: 0 6px 20px rgba(217,70,239,0.35); }
+    .btn-dashed { background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(56,189,248,0.5); color: #38bdf8; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-dark { background: rgba(255,255,255,0.1); }
+
+    /* Gameplay */
+    .timer-wrap { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 12px 0 20px; }
+    .timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+    .q-title-play { font-size: 19px; font-weight: 800; line-height: 1.4; margin-bottom: 18px; }
+    .ans-btn {
+      width: 100%; text-align: left; padding: 14px 16px; margin-bottom: 10px;
+      border-radius: 16px; background: rgba(2, 6, 23, 0.8);
+      border: 1.5px solid rgba(255,255,255,0.12); color: #fff;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .ans-btn:active { transform: scale(0.98); }
+    .ans-correct { background: rgba(16,185,129,0.25) !important; border-color: #10b981 !important; color: #6ee7b7 !important; }
+    .ans-wrong { background: rgba(244,63,94,0.25) !important; border-color: #f43f5e !important; color: #fda4af !important; }
+
+    .big-score {
+      font-size: 46px; font-weight: 900; margin: 8px 0;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .roast-box {
+      background: rgba(2,6,23,0.75); border: 1px solid rgba(255,255,255,0.1);
+      padding: 14px; border-radius: 16px; font-size: 13px; color: #e2e8f0; font-style: italic; margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="back-btn">← Lobby</a>
+    <span id="mode-badge" class="mode-pill">QUIZ STUDIO</span>
   </div>
 
-  <div class="max-w-md w-full mx-auto my-auto py-6">
+  <div class="wrap">
+    <!-- CREATOR SCREEN -->
+    <div id="creator-screen">
+      <div class="glass-card">
+        <h1>🎨 Quiz Studio</h1>
+        <p class="sub">Design your quiz, customize rules & share with friends!</p>
 
-    <!-- CREATOR MODE -->
-    <div id="creator-screen" class="space-y-4">
-      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl">
-        <h1 class="text-xl font-extrabold text-white">🛠️ Build Your Quiz</h1>
-        <p class="text-slate-400 text-xs mt-1">Write your own questions, mark the right answer, and share the link!</p>
-        <input id="quiz-title-input" type="text" placeholder="Quiz Title (e.g. Squad Quiz)" maxlength="45"
-          class="mt-4 w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:outline-none focus:border-fuchsia-500">
+        <label class="lbl">Quiz Title</label>
+        <input id="quiz-title-input" type="text" placeholder="e.g. Who Knows Me Best?" maxlength="45">
+
+        <div class="row-2">
+          <div>
+            <label class="lbl">Timer Speed</label>
+            <select id="timer-select">
+              <option value="10">10s (Normal)</option>
+              <option value="5">5s (Blitz Fast)</option>
+              <option value="15">15s (Chill)</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl">Theme Color</label>
+            <select id="theme-select" onchange="applyTheme(this.value)">
+              <option value="cyber">Neon Cyber</option>
+              <option value="gold">Royal Gold</option>
+              <option value="toxic">Emerald Toxic</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="lbl">Custom Roast (If Friend Fails)</label>
+        <input id="custom-roast-input" type="text" placeholder="e.g. Delete my number immediately!" maxlength="80">
       </div>
 
-      <div id="questions-builder-list" class="space-y-4"></div>
+      <div id="questions-builder-list"></div>
 
-      <button onclick="addQuestionCard()"
-        class="w-full py-3 rounded-2xl bg-slate-900 border border-dashed border-slate-700 text-cyan-400 font-bold text-sm hover:border-cyan-400 active:scale-95 transition">
-        + Add Another Question
-      </button>
+      <button onclick="addQuestionCard()" class="btn btn-dashed">+ Add Another Question</button>
+      <button onclick="generateQuizLink()" class="btn btn-primary">🚀 Generate Quiz Link</button>
 
-      <button onclick="generateQuizLink()"
-        class="w-full py-4 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-purple-600 font-extrabold text-white shadow-lg shadow-fuchsia-600/20 active:scale-95 transition">
-        🚀 Create Shareable Quiz Link
-      </button>
-
-      <div id="share-link-box" class="hidden bg-slate-900 border border-emerald-500/50 rounded-3xl p-5 text-center space-y-3">
-        <div class="text-3xl">🎉</div>
-        <h3 class="font-bold text-emerald-400">Your Quiz Link is Ready!</h3>
-        <p class="text-xs text-slate-400">Send this link to your friends. When they open it, they will play YOUR exact questions!</p>
-        <input id="generated-url" type="text" readonly
-          class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 select-all">
-        <div class="flex gap-2">
-          <button onclick="copyGeneratedLink()" id="copy-link-btn"
-            class="flex-1 py-3 rounded-xl bg-emerald-600 font-bold text-xs text-white active:scale-95 transition">
-            📋 Copy Link
-          </button>
-          <button onclick="testOwnQuiz()"
-            class="flex-1 py-3 rounded-xl bg-slate-800 font-bold text-xs text-white active:scale-95 transition">
-            ▶ Test Play
-          </button>
+      <div id="share-link-box" class="glass-card hidden" style="margin-top:16px; border-color:#10b981; text-align:center;">
+        <div style="font-size:34px;">🎉</div>
+        <h2 style="font-size:18px; color:#34d399;">Link Ready to Share!</h2>
+        <p class="sub" style="margin-bottom:10px;">Send this to your squad on WhatsApp:</p>
+        <input id="generated-url" type="text" readonly style="font-size:11px; color:#94a3b8;">
+        <div class="row-2" style="margin-top:8px;">
+          <button onclick="copyGeneratedLink()" id="copy-link-btn" class="btn btn-green">📋 Copy Link</button>
+          <button onclick="testOwnQuiz()" class="btn btn-dark">▶ Test Play</button>
         </div>
       </div>
     </div>
 
-    <!-- PLAYER MODE: START -->
-    <div id="player-start-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center shadow-xl">
-      <div class="text-5xl mb-3">🧠</div>
-      <h1 id="display-quiz-title" class="text-2xl font-extrabold">Friend Quiz</h1>
-      <p class="text-slate-400 text-sm mt-2">
-        <span id="total-q-count" class="text-cyan-400 font-bold">0</span> custom questions • <span class="text-fuchsia-400 font-bold">10s</span> per question
-      </p>
-      <input id="player-name" type="text" placeholder="Enter your name..." maxlength="18"
-        class="mt-5 w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-center focus:outline-none focus:border-fuchsia-500">
-      <button onclick="startPlaying()"
-        class="mt-4 w-full py-3.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-600 font-bold text-white shadow-lg active:scale-95 transition">
-        Start Quiz
-      </button>
-      <a href="quiz.html" class="inline-block mt-4 text-xs text-slate-500 underline">
-        Want to make your own quiz? Click here
-      </a>
+    <!-- PLAYER START -->
+    <div id="player-start-screen" class="glass-card hidden" style="text-align:center;">
+      <div style="font-size:50px; margin-bottom:8px;">🧠</div>
+      <h1 id="display-quiz-title">Squad Quiz</h1>
+      <p class="sub"><span id="total-q-count" style="color:#38bdf8; font-weight:800;">0</span> Questions • <span id="display-time" style="color:#f472b6; font-weight:800;">10s</span> Timer</p>
+      <input id="player-name" type="text" placeholder="Enter your name..." maxlength="18" style="margin-top:18px; text-align:center;">
+      <button onclick="startPlaying()" class="btn btn-primary" style="margin-top:14px;">Start Challenge</button>
+      <a href="quiz.html" style="display:inline-block; margin-top:16px; font-size:12px; color:#94a3b8;">+ Make Your Own Quiz</a>
     </div>
 
-    <!-- PLAYER MODE: GAMEPLAY -->
-    <div id="quiz-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
-      <div class="flex justify-between items-center text-xs font-bold text-slate-400 mb-3">
+    <!-- GAMEPLAY -->
+    <div id="quiz-screen" class="glass-card hidden">
+      <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#94a3b8;">
         <span id="progress-text">Question 1/5</span>
-        <span id="timer-text" class="text-fuchsia-400 text-sm">10s</span>
+        <span id="timer-text" style="color:var(--accent1);">10s</span>
       </div>
-      <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden mb-6">
-        <div id="timer-bar" class="bg-gradient-to-r from-fuchsia-500 to-cyan-400 h-full w-full"></div>
-      </div>
-      <h2 id="question-text" class="text-xl font-bold leading-snug mb-6">Question?</h2>
-      <div id="options-box" class="space-y-3"></div>
+      <div class="timer-wrap"><div id="timer-bar" class="timer-fill"></div></div>
+      <div id="question-text" class="q-title-play">Question?</div>
+      <div id="options-box"></div>
     </div>
 
-    <!-- PLAYER MODE: RESULTS -->
-    <div id="result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center shadow-xl">
-      <div id="result-emoji" class="text-5xl mb-2">🏆</div>
-      <h2 class="text-xl font-extrabold" id="result-player">Player Score</h2>
-      <div class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 to-cyan-400 my-2" id="final-score">
-        0 / 0
-      </div>
-      <p id="roast-text" class="text-slate-300 text-sm bg-slate-950 border border-slate-800 rounded-2xl p-4 mt-4 italic"></p>
-      <button onclick="copyScoreWhatsApp()" id="share-score-btn"
-        class="mt-5 w-full py-3.5 rounded-xl bg-emerald-600 font-bold text-white shadow-lg active:scale-95 transition">
-        📋 Copy Score for WhatsApp
-      </button>
-      <button onclick="location.reload()"
-        class="mt-3 w-full py-3 rounded-xl bg-slate-800 text-slate-300 text-sm font-semibold active:scale-95 transition">
-        Play Again
-      </button>
-      <a href="quiz.html" class="inline-block mt-4 text-xs text-fuchsia-400 font-semibold">
-        + Create Your Own Quiz
-      </a>
+    <!-- RESULTS -->
+    <div id="result-screen" class="glass-card hidden" style="text-align:center;">
+      <div id="result-emoji" style="font-size:52px;">🏆</div>
+      <h2 id="result-player" style="font-size:18px; margin-top:6px;">Player Score</h2>
+      <div id="final-score" class="big-score">0 / 0</div>
+      <div id="roast-text" class="roast-box"></div>
+      <button onclick="copyScoreWhatsApp()" id="share-score-btn" class="btn btn-green">📋 Share Score on WhatsApp</button>
+      <button onclick="location.reload()" class="btn btn-dark">🔄 Play Again</button>
+      <a href="quiz.html" style="display:inline-block; margin-top:16px; font-size:12px; color:var(--accent2); font-weight:700;">+ Create Your Own Quiz</a>
     </div>
-
   </div>
 
-  <footer class="text-center text-xs text-slate-600">
-    PartyHub Custom Quiz Engine
-  </footer>
-
   <script>
-    let builderCount = 0;
-    let activeQuiz = null;
-    let currentQ = 0;
-    let score = 0;
-    let timeLeft = 10;
-    let timerInterval;
-    let playerName = "Friend";
+    let builderCount = 0, activeQuiz = null, currentQ = 0, score = 0, timeLeft = 10, maxTime = 10, timerInterval, playerName = "Friend";
 
-    window.onload = function() {
-      const params = new URLSearchParams(window.location.search);
-      const encodedData = params.get("q");
-      if (encodedData) {
-        try {
-          const jsonStr = decodeURIComponent(escape(atob(encodedData)));
-          activeQuiz = JSON.parse(jsonStr);
-          document.getElementById("creator-screen").classList.add("hidden");
-          document.getElementById("player-start-screen").classList.remove("hidden");
-          document.getElementById("mode-badge").innerText = "PLAY MODE";
-          document.getElementById("display-quiz-title").innerText = activeQuiz.t || "Custom Friend Quiz";
-          document.getElementById("total-q-count").innerText = activeQuiz.qs.length;
-        } catch (e) {
-          alert("Invalid quiz link! Switching to Quiz Creator.");
-          initCreator();
-        }
-      } else {
-        initCreator();
-      }
-    };
-
-    function initCreator() {
-      addQuestionCard();
-      addQuestionCard();
-    }
-
-    function addQuestionCard() {
-      builderCount++;
-      const id = builderCount;
-      const container = document.getElementById("questions-builder-list");
-      const card = document.createElement("div");
-      card.className = "q-card bg-slate-900 border border-slate-800 rounded-3xl p-5 space-y-3 relative";
-      card.id = "q-card-" + id;
-      let optionsHtml = "";
-      for (let optIdx = 0; optIdx < 4; optIdx++) {
-        optionsHtml += '<div class="flex items-center gap-2">' +
-          '<input type="radio" name="correct-' + id + '" value="' + optIdx + '" ' + (optIdx === 0 ? 'checked' : '') + ' class="w-4 h-4 accent-emerald-500">' +
-          '<input type="text" placeholder="Option ' + (optIdx + 1) + (optIdx > 1 ? ' (optional)' : '') + '" class="opt-input flex-1 px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-cyan-400">' +
-          '</div>';
-      }
-      card.innerHTML = '<div class="flex justify-between items-center">' +
-        '<span class="text-xs font-bold text-fuchsia-400 uppercase tracking-wider">Question #' + id + '</span>' +
-        (id > 1 ? '<button onclick="document.getElementById(\'q-card-' + id + '\').remove()" class="text-xs text-rose-400 font-bold">Remove</button>' : '') +
-        '</div>' +
-        '<input type="text" placeholder="Type your question here..." class="q-input w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-fuchsia-500">' +
-        '<p class="text-[11px] text-slate-400 pt-1">Fill options & tap the circle for the <span class="text-emerald-400 font-bold">correct answer</span>:</p>' +
-        '<div class="space-y-2">' + optionsHtml + '</div>';
-      container.appendChild(card);
-    }
-
-    function generateQuizLink() {
-      const title = document.getElementById("quiz-title-input").value.trim() || "Squad Quiz";
-      const cards = document.querySelectorAll(".q-card");
-      const qs = [];
-      for (let card of cards) {
-        const qText = card.querySelector(".q-input").value.trim();
-        const optInputs = card.querySelectorAll(".opt-input");
-        const radios = card.querySelectorAll("input[type='radio']");
-        let selectedRadio = 0;
-        radios.forEach((r, idx) => { if (r.checked) selectedRadio = idx; });
-        const options = [];
-        let mappedAnswer = 0;
-        optInputs.forEach((inp, idx) => {
-          const val = inp.value.trim();
-          if (val !== "") {
-            if (idx === selectedRadio) mappedAnswer = options.length;
-            options.push(val);
-          }
-        });
+    function playTone(freq, type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || "sine";
+        osc.frequency.value = freq;
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
     
